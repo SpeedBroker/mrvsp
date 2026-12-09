@@ -444,22 +444,30 @@
                             <span>ENTRADA BRUTA:</span>
                             <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="sac-val-entrada-bruta">0,00</span></strong>        
                             
+                            <span>SINAL:</span>
+                            <div style="display: flex; align-items: center; gap: 4px;">
+                                <input type="text" id="sac-input-sinal" value="R$ 0,00" placeholder="R$ 0,00" oninput="mascararMoeda(this)" onblur="validarSinal('sac')" style="width: 95px; text-align: right; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #fff;">
+                                <span>=</span>
+                                <input type="text" id="sac-pct-sinal" value="0,00%" readonly style="width: 45px; text-align: center; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #f0f0f0; font-weight: bold; color: #555;">
+                                <span style="font-size: 0.65rem; color: #555; white-space: nowrap;">DO TOTAL</span>
+                            </div>
+                        
                             <span>ATO:</span>
                             <div style="display: flex; align-items: center; gap: 4px;">
                                 <input type="text" id="sac-input-ato" value="R$ 0,00" placeholder="R$ 0,00" oninput="mascararMoeda(this)" onblur="validarAto('sac')" style="width: 95px; text-align: right; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #fff;">
                                 <span>=</span>
-                                <input type="text" id="sac-pct-ato" value="0,00%" readonly style="width: 50px; text-align: center; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #f0f0f0; font-weight: bold; color: #555;">
+                                <input type="text" id="sac-pct-ato" value="0,00%" readonly style="width: 45px; text-align: center; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #f0f0f0; font-weight: bold; color: #555;">
                                 <span style="font-size: 0.65rem; color: #555; white-space: nowrap;">DO TOTAL</span>
                             </div>
-
-                            <span>SINAL:</span>
+                        
+                            <span>SALDO DO SINAL:</span>
                             <div style="display: flex; align-items: center; gap: 4px;">
-                                <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="sac-val-sinal">0,00</span></strong>
+                                <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="sac-val-saldo-sinal">0,00</span></strong>
                                 <span style="font-size: 0.7rem;">EM</span>
-                                <input type="number" id="sac-parc-sinal" value="4" min="1" max="4" oninput="if(parseInt(this.value)>5)this.value=5; simularFluxo()" style="width: 30px; text-align: center; font-size: 0.75rem;">
-                                <span id="sac-de-parc-sinal" style="font-size: 0.75rem; font-weight: bold; color: #333; white-space: nowrap;">DE: R$ 0,00</span>
+                                <input type="number" id="sac-parc-saldo-sinal" value="4" min="1" max="4" oninput="if(parseInt(this.value)>4)this.value=4; simularFluxo()" style="width: 30px; text-align: center; font-size: 0.75rem;">
+                                <span id="sac-de-parc-saldo-sinal" style="font-size: 0.75rem; font-weight: bold; color: #333; white-space: nowrap;">DE: R$ 0,00</span>
                             </div>
-
+                        
                             <span>ENTRADA LIQ.:</span>
                             <div style="display: flex; align-items: center; gap: 4px;">
                                 <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="sac-val-entrada-liquida">0,00</span></strong>
@@ -468,6 +476,7 @@
                                 <span id="sac-de-parc-liquida" style="font-size: 0.75rem; font-weight: bold; color: #333; white-space: nowrap;">DE: R$ 0,00</span>
                             </div>
                         </div>
+                        
                     </div>
                 </div>
 
@@ -480,46 +489,34 @@
                         <button class="btn-copiar-whats" onclick="gerarTextoWhatsApp('price')">📱 Copiar Simulação PRICE</button>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1.1fr auto 1.5fr; gap: 12px; font-size: 0.8rem; align-items: center;">
-                        <div style="display: grid; grid-template-columns: 155px 1fr; row-gap: 8px; align-items: center;">
-                            <span>VALOR DO IMÓVEL:</span>
-                            <strong style="display: flex; justify-content: space-between; text-align: right;"><span>R$</span><span id="price-val-imovel">0,00</span></strong>
-                            <span>SUBSÍDIO:</span>
-                            <strong style="display: flex; justify-content: space-between; text-align: right;"><span>R$</span><span id="price-val-subsidio">0,00</span></strong>
-                            <span>VLR. IMÓVEL LIQUIDO:</span>
-                            <strong style="display: flex; justify-content: space-between; text-align: right;"><span>R$</span><span id="price-val-imovel-liquido">0,00</span></strong>
-                            <span>FINANCIAMENTO:</span>
-                            <strong style="display: flex; justify-content: space-between; text-align: right;"><span>R$</span><span id="price-val-financiamento">0,00</span></strong>
-                            <span>ENTRADA TOTAL:</span>
-                            <strong style="display: flex; justify-content: space-between; text-align: right;"><span>R$</span><span id="price-val-entrada-total">0,00</span></strong>
-                            <span>FGTS:</span>
-                            <strong style="display: flex; justify-content: space-between; text-align: right;"><span>R$</span><span id="price-val-fgts">0,00</span></strong>
-                            <span>BOM PAGADOR:</span>
-                            <strong style="display: flex; justify-content: space-between; text-align: right;"><span>R$</span><span id="price-val-bom-pagador">0,00</span></strong>
-                        </div>
-
-                        <div style="border-left: 1px solid #333; height: 100%;"></div>
-
                         <div style="display: grid; grid-template-columns: 130px 1fr; row-gap: 8px; column-gap: 8px; align-items: center;">
                             <span>ENTRADA BRUTA:</span>
                             <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="price-val-entrada-bruta">0,00</span></strong>        
                             
+                            <span>SINAL:</span>
+                            <div style="display: flex; align-items: center; gap: 4px;">
+                                <input type="text" id="price-input-sinal" value="R$ 0,00" placeholder="R$ 0,00" oninput="mascararMoeda(this)" onblur="validarSinal('price')" style="width: 95px; text-align: right; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #fff;">
+                                <span>=</span>
+                                <input type="text" id="price-pct-sinal" value="0,00%" readonly style="width: 45px; text-align: center; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #f0f0f0; font-weight: bold; color: #555;">
+                                <span style="font-size: 0.65rem; color: #555; white-space: nowrap;">DO TOTAL</span>
+                            </div>
+                        
                             <span>ATO:</span>
                             <div style="display: flex; align-items: center; gap: 4px;">
                                 <input type="text" id="price-input-ato" value="R$ 0,00" placeholder="R$ 0,00" oninput="mascararMoeda(this)" onblur="validarAto('price')" style="width: 95px; text-align: right; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #fff;">
                                 <span>=</span>
-                                <input type="text" id="price-pct-ato" value="0,00%" readonly style="width: 50px; text-align: center; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #f0f0f0; font-weight: bold; color: #555;">
+                                <input type="text" id="price-pct-ato" value="0,00%" readonly style="width: 45px; text-align: center; font-size: 0.8rem; border: 1px solid #ccc; border-radius: 4px; padding: 2px 4px; background: #f0f0f0; font-weight: bold; color: #555;">
                                 <span style="font-size: 0.65rem; color: #555; white-space: nowrap;">DO TOTAL</span>
                             </div>
-
-                            <span>SINAL:</span>
+                        
+                            <span>SALDO DO SINAL:</span>
                             <div style="display: flex; align-items: center; gap: 4px;">
-                                <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="price-val-sinal">0,00</span></strong>
+                                <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="price-val-saldo-sinal">0,00</span></strong>
                                 <span style="font-size: 0.7rem;">EM</span>
-                                <input type="number" id="price-parc-sinal" value="4" min="1" max="4" oninput="if(parseInt(this.value)>4)this.value=4; simularFluxo()" style="width: 30px; text-align: center; font-size: 0.75rem;">
-                                <span id="price-de-parc-sinal" style="font-size: 0.75rem; font-weight: bold; color: #333; white-space: nowrap;">DE: R$ 0,00</span>
+                                <input type="number" id="price-parc-saldo-sinal" value="4" min="1" max="4" oninput="if(parseInt(this.value)>4)this.value=4; simularFluxo()" style="width: 30px; text-align: center; font-size: 0.75rem;">
+                                <span id="price-de-parc-saldo-sinal" style="font-size: 0.75rem; font-weight: bold; color: #333; white-space: nowrap;">DE: R$ 0,00</span>
                             </div>
-
+                        
                             <span>ENTRADA LIQ.:</span>
                             <div style="display: flex; align-items: center; gap: 4px;">
                                 <strong style="display: flex; justify-content: space-between; width: 95px; text-align: right;"><span>R$</span><span id="price-val-entrada-liquida">0,00</span></strong>
@@ -528,6 +525,7 @@
                                 <span id="price-de-parc-liquida" style="font-size: 0.75rem; font-weight: bold; color: #333; white-space: nowrap;">DE: R$ 0,00</span>
                             </div>
                         </div>
+                    
                     </div>
                 </div>
 
