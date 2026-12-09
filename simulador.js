@@ -758,7 +758,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 function gerarTextoWhatsApp(sistema) {
-  // 1. Pega os dados digitados nos campos de texto da primeira linha
   const residencial = document.getElementById('whats-residencial')?.value || "Residencial";
   const aptoBloco = document.getElementById('whats-apto')?.value || "Apto/Bloco não informado";
   const entrega = document.getElementById('whats-entrega')?.value || "Data não informada";
@@ -767,35 +766,31 @@ function gerarTextoWhatsApp(sistema) {
   const creci = document.getElementById('whats-creci')?.value || "Não informado";
   const nomeCliente = document.getElementById('whats-nome-cliente')?.value || "Não informado";
   
-  // 2. Pega a data de nascimento do campo da TERCEIRA linha
   const dataNasc = document.getElementById('sim-data-nasc')?.value;
   let dataNascFormatada = "Não informada";
   if (dataNasc) {
       const partes = dataNasc.split('-');
-      if (partes.length === 3) {
-          dataNascFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
-      }
+      if (partes.length === 3) dataNascFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
   }
 
-  // 3. Dados gerais
   const renda = document.getElementById('sim-renda').value || "R$ 0,00";
   const fgtsGeral = document.getElementById('sim-fgts').value || "R$ 0,00";
   const dependentes = document.getElementById('sim-dependente').checked ? "Sim" : "Não";
   const valorImovel = document.getElementById('sim-val-imovel').value || "R$ 0,00";
   
-  // 4. Dados específicos do sistema (SAC ou PRICE)
   const financiamento = document.getElementById(`${sistema}-val-financiamento`).innerText;
   const qtdParcelas = document.getElementById('sim-prazo-finan').value;
   const bomPagador = document.getElementById(`${sistema}-val-bom-pagador`).innerText;
   
-  // 5. Valores da Entrada para montar o texto
   const entradaBruta = document.getElementById(`${sistema}-val-entrada-bruta`).innerText;
-  const valorAto = document.getElementById(`${sistema}-input-ato`).value;
-  const valorSinal = document.getElementById(`${sistema}-val-sinal`).innerText;
-  const parcelasSinal = document.getElementById(`${sistema}-parc-sinal`).value;
   
-  const txtParcelaSinal = document.getElementById(`${sistema}-de-parc-sinal`).innerText;
-  const valorParcelaSinal = txtParcelaSinal.replace('DE:', '').trim();
+  const valorSinal = document.getElementById(`${sistema}-input-sinal`).value;
+  const valorAto = document.getElementById(`${sistema}-input-ato`).value;
+  const valorSaldoSinal = document.getElementById(`${sistema}-val-saldo-sinal`).innerText;
+  const parcelasSaldoSinal = document.getElementById(`${sistema}-parc-saldo-sinal`).value;
+  
+  const txtParcelaSaldoSinal = document.getElementById(`${sistema}-de-parc-saldo-sinal`).innerText;
+  const valorParcelaSaldoSinal = txtParcelaSaldoSinal.replace('DE:', '').trim();
 
   const valorEntradaLiq = document.getElementById(`${sistema}-val-entrada-liquida`).innerText;
   const parcelasEntradaLiq = document.getElementById(`${sistema}-parc-liquida`).value;
@@ -803,58 +798,37 @@ function gerarTextoWhatsApp(sistema) {
   const txtParcelaEntLiq = document.getElementById(`${sistema}-de-parc-liquida`).innerText;
   const valorParcelaEntLiq = txtParcelaEntLiq.replace('DE:', '').trim();
 
-  // 6. Pega o valor da 1ª parcela do financiamento na tabela
   let valorParcelaFinanciamento = "0,00";
   const tabela = document.getElementById("tabela-unificada-body");
   if (tabela && tabela.rows.length > 0) {
-    if (sistema === 'sac') {
-      valorParcelaFinanciamento = tabela.rows[0].cells[1].innerText.replace('R$', '').trim();
-    } else {
-      valorParcelaFinanciamento = tabela.rows[0].cells[5].innerText.replace('R$', '').trim();
-    }
+    if (sistema === 'sac') valorParcelaFinanciamento = tabela.rows[0].cells[1].innerText.replace('R$', '').trim();
+    else valorParcelaFinanciamento = tabela.rows[0].cells[5].innerText.replace('R$', '').trim();
   }
 
   const sistemaTexto = sistema === 'sac' ? 'SISTEMA SAC (PARCELAS DECRESCENTES)' : 'SISTEMA PRICE (PARCELAS FIXAS)';
 
-  // 7. Monta o bloco de entrada e descontos na ORDEM CORRETA
   let blocoEntrada = "";
-  
-  // Adiciona FGTS se houver valor
   const numFgts = converterMoedaParaNumero(fgtsGeral);
-  if (numFgts > 0) {
-    blocoEntrada += `*FGTS:* ${fgtsGeral}\n`;
-  }
+  if (numFgts > 0) blocoEntrada += `*FGTS:* ${fgtsGeral}\n`;
 
-  // Adiciona Bom Pagador se houver valor
   const numBomPagador = converterMoedaParaNumero(bomPagador);
-  if (numBomPagador > 0) {
-    blocoEntrada += `*Bom pagador:* R$ ${bomPagador}\n`;
-  }
+  if (numBomPagador > 0) blocoEntrada += `*Bom pagador:* R$ ${bomPagador}\n`;
 
-  // Adiciona a Entrada Bruta
   blocoEntrada += `*Entrada:* R$ ${entradaBruta}\n`;
   
-  // Adiciona Ato
-  const numAto = converterMoedaParaNumero(valorAto);
-  if (numAto > 0) {
-    blocoEntrada += `*Ato:* ${valorAto}\n`;
+  blocoEntrada += `*Sinal:* ${valorSinal}\n`;
+  blocoEntrada += `*Ato:* ${valorAto}\n`;
+
+  const numSaldoSinal = converterMoedaParaNumero(valorSaldoSinal);
+  if (numSaldoSinal > 0) {
+    blocoEntrada += `*Saldo do Sinal:* R$ ${valorSaldoSinal} em ${parcelasSaldoSinal}x de ${valorParcelaSaldoSinal}\n`;
   }
   
-  // Adiciona Sinal
-  const numSinal = converterMoedaParaNumero(valorSinal);
-  if (numSinal > 0) {
-    blocoEntrada += `*Mais ${parcelasSinal}x de:* ${valorParcelaSinal}\n`; 
-  }
-  
-  // Adiciona Entrada Líquida
   const numEntLiq = converterMoedaParaNumero(valorEntradaLiq);
-  if (numEntLiq > 0) {
-    blocoEntrada += `*Mais ${parcelasEntradaLiq}x de:* ${valorParcelaEntLiq}\n`;
-  }
+  if (numEntLiq > 0) blocoEntrada += `*Mais ${parcelasEntradaLiq}x de:* ${valorParcelaEntLiq}\n`;
 
   blocoEntrada = blocoEntrada.trim();
 
-  // 8. Monta o texto final
   const texto = `
 *${residencial} - MRV*
 Simulação aproximada de valores
@@ -878,7 +852,6 @@ Previsão de entrega em ${entrega}
 ${blocoEntrada}
   `.trim();
 
-  // 9. Copia para a área de transferência
   navigator.clipboard.writeText(texto).then(() => {
     alert(`Simulação copiada com sucesso! Cole no WhatsApp do cliente.`);
   }).catch(err => {
