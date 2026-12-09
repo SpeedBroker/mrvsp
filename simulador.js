@@ -330,7 +330,7 @@ function atualizarCardFinanciamento(sistema, dados) {
     }
 
     // ENTRADA LIQUIDA (Entrada Bruta - Sinal)
-    let valorEntradaLiqCalculado = entradaBrutaCalculada - valorAtualSinal;
+    let valorEntradaLiqCalculado = entradaBrutaCalculada - valorAtualSinal - valorAtualAto;
     if (valorEntradaLiqCalculado < 0) valorEntradaLiqCalculado = 0;
 
     if (spanEntradaLiq) spanEntradaLiq.innerText = formatarMoeda(valorEntradaLiqCalculado).replace('R$', '').trim();
