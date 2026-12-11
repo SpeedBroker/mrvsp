@@ -295,21 +295,21 @@ function atualizarCardFinanciamento(sistema, dados) {
   const inputQtdParcLiq = document.getElementById(`${sistema}-parc-liquida`);
   const spanDeParcLiq = document.getElementById(`${sistema}-de-parc-liquida`);
 
-  if (inputSinal && inputAto) {
+    if (inputSinal && inputAto) {
     const valorMinimoSinal = valorImovel * 0.015;
-    const valorMinimoAto = valorImovel * 0.002;
-
     let valorAtualSinal = converterMoedaParaNumero(inputSinal.value);
-    // Se estiver vazio OU menor que o mínimo (1,5%), força o mínimo
-    if (valendoZeroOuVazio(inputSinal.value) || valorAtualSinal < valorMinimoSinal) {
+    
+    // Inicializa o Sinal com o mínimo de 1,5% se estiver vazio
+    if (valendoZeroOuVazio(inputSinal.value)) {
       valorAtualSinal = valorMinimoSinal;
       inputSinal.value = formatarMoeda(valorAtualSinal);
     }
     if (pctSinal) pctSinal.value = ((valorAtualSinal / valorImovel) * 100).toFixed(2).replace(".", ",") + "%";
 
     let valorAtualAto = converterMoedaParaNumero(inputAto.value);
-    // Se estiver vazio OU menor que o mínimo (0,2%), força o mínimo
-    if (valendoZeroOuVazio(inputAto.value) || valorAtualAto < valorMinimoAto) {
+    
+    // Inicializa o Ato com o mínimo de 0,2% se estiver vazio
+    if (valendoZeroOuVazio(inputAto.value)) {
       valorAtualAto = valorMinimoAto;
       inputAto.value = formatarMoeda(valorAtualAto);
     }
