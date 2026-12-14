@@ -31,8 +31,8 @@ const tabelaSubsidio = [
 
 const tabelaCidades = [
   { municipio: "São Paulo", populacao: 11500000, teto: 275000 },
-  { municipio: "Guarulhos", populacao: 1368784, teto: 27000 },
-  { municipio: "Campinas", populacao: 1260000, teto: 27000 },
+  { municipio: "Guarulhos", populacao: 1368784, teto: 270000 },
+  { municipio: "Campinas", populacao: 1260000, teto: 270000 },
   { municipio: "Osasco", populacao: 766039, teto: 275000 },
   { municipio: "Jundiaí", populacao: 467978, teto: 235000 },
   { municipio: "Itaquaquecetuba", populacao: 389513, teto: 235000 },
@@ -158,7 +158,7 @@ function atualizarTetoCidade() {
     }
   }
 
-  if (typeof simularFluxo === "function" && cidadeImovel !== "") {
+  if (typeof simularFluxo === "function") {
     simularFluxo();
   }
 }
