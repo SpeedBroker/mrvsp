@@ -301,10 +301,87 @@ function atualizarCardFinanciamento(sistema, dados) {
   const inputQtdParcLiq = document.getElementById(`${sistema}-parc-liquida`);
   const spanDeParcLiq = document.getElementById(`${sistema}-de-parc-liquida`);
 
-    atualizarCardFinanciamento
+  if (inputSinal && inputAto) {
+    let valorAtualSinal = converterMoedaParaNumero(inputSinal.value);
+    let valorAtualAto = converterMoedaParaNumero(inputAto.value);
+
+    // Se ainda não foi preenchido (página recém-carregada), usa os mínimos
+    if (valorAtualSinal <= 0 && valorImovel > 0) {
+      valorAtualSinal = valorImovel * 0.015;
+      inputSinal.value = formatarMoeda(valorAtualSinal);
+    }
+    if (valorAtualAto <= 0 && valorImovel > 0) {
+      valorAtualAto = valorImovel * 0.002;
+      inputAto.value = formatarMoeda(valorAtualAto);
+    }
+
+    // Percentuais apenas informativos
+    if (pctSinal && valorImovel > 0) {
+      pctSinal.value = ((valorAtualSinal / valorImovel) * 100).toFixed(2).replace(".", ",") + "%";
+    }
+    if (pctAto && valorImovel > 0) {
+      pctAto.value = ((valorAtualAto / valorImovel) * 100).toFixed(2).replace(".", ",") + "%";
+    }
+
+    // SALDO DO SINAL = Sinal - Ato (Ato é parte do Sinal)
+    let saldoSinal = valorAtualSinal - valorAtualAto;
+    if (saldoSinal < 0) saldoSinal = 0;
+
+    if (spanSaldoSinal) spanSaldoSinal.innerText = formatarMoeda(saldoSinal).replace('R$', '').trim();
+
+    if (spanDeParcSaldo) {
+      let qtdParcelasSaldo = parseInt(inputQtdParcSaldo?.value) || 4;
+      if (qtdParcelasSaldo < 1) qtdParcelasSaldo = 1;
+      if (qtdParcelasSaldo > 4) qtdParcelasSaldo = 4;
+      let valorParcelaSaldo = (saldoSinal > 0) ? (saldoSinal / qtdParcelasSaldo) : 0;
+      spanDeParcSaldo.innerText = `DE: ${formatarMoeda(valorParcelaSaldo)}`;
+    }
+
+    // ENTRADA LÍQUIDA = Entrada Bruta - Sinal
+    let valorEntradaLiqCalculado = entradaBrutaCalculada - valorAtualSinal;
+    if (valorEntradaLiqCalculado < 0) valorEntradaLiqCalculado = 0;
+
+    if (spanEntradaLiq) spanEntradaLiq.innerText = formatarMoeda(valorEntradaLiqCalculado).replace('R$', '').trim();
+
+    if (spanDeParcLiq) {
+      let qtdParcelasLiq = parseInt(inputQtdParcLiq?.value) || 30;
+      if (qtdParcelasLiq < 1) qtdParcelasLiq = 1;
+      let valorParcelaLiq = (valorEntradaLiqCalculado > 0) ? (valorEntradaLiqCalculado / qtdParcelasLiq) : 0;
+      spanDeParcLiq.innerText = `DE: ${formatarMoeda(valorParcelaLiq)}`;
+    }
+  }
 }
 
-atualizarCardFinanciamento
+function validarSinal(sistema) {
+  const inputSinal = document.getElementById(`${sistema}-input-sinal`);
+  const inputAto = document.getElementById(`${sistema}-input-ato`);
+  if (!inputSinal) return;
+
+  const valorImovel = converterMoedaParaNumero(document.getElementById('sim-val-imovel').value);
+  const entradaBruta = converterMoedaParaNumero(document.getElementById(`${sistema}-val-entrada-bruta`).innerText);
+  let valorSinal = converterMoedaParaNumero(inputSinal.value);
+  const valorMinimoSinal = valorImovel * 0.015;
+
+  if (valorSinal < valorMinimoSinal) {
+    alert(`O valor mínimo para o Sinal é ${formatarMoeda(valorMinimoSinal)} (1,5%)`);
+    valorSinal = valorMinimoSinal;
+    inputSinal.value = formatarMoeda(valorSinal);
+  } else if (valorSinal > entradaBruta) {
+    alert(`O valor máximo para o Sinal é a Entrada Bruta: ${formatarMoeda(entradaBruta)}`);
+    valorSinal = entradaBruta;
+    inputSinal.value = formatarMoeda(valorSinal);
+  }
+
+  if (inputAto) {
+    let valorAto = converterMoedaParaNumero(inputAto.value);
+    if (valorAto > valorSinal) {
+      alert(`O Ato não pode ser maior que o Sinal (${formatarMoeda(valorSinal)}). Ajustando o Ato.`);
+      inputAto.value = formatarMoeda(valorSinal);
+    }
+  }
+
+  simularFluxo();
+}
 
 function validarAto(sistema) {
   const inputAto = document.getElementById(`${sistema}-input-ato`);
