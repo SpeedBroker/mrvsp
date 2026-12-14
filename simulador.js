@@ -112,6 +112,12 @@ function mascararMoeda(input) {
   input.value = "R$ " + valor;
   atualizarTetoCidade();
 }
+function mascararMoedaSemSimular(input) {
+  let valor = input.value.replace(/\D/g, "");
+  valor = (valor / 100).toFixed(2) + "";
+  valor = valor.replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  input.value = "R$ " + valor;
+}
 
 function converterMoedaParaNumero(valorStr) {
   if (!valorStr) return 0;
@@ -295,72 +301,10 @@ function atualizarCardFinanciamento(sistema, dados) {
   const inputQtdParcLiq = document.getElementById(`${sistema}-parc-liquida`);
   const spanDeParcLiq = document.getElementById(`${sistema}-de-parc-liquida`);
 
-    if (inputSinal && inputAto) {
-    const valorMinimoSinal = valorImovel * 0.015;
-    let valorAtualSinal = converterMoedaParaNumero(inputSinal.value);
-    
-    // Inicializa o Sinal com o mínimo de 1,5% se estiver vazio
-    if (valendoZeroOuVazio(inputSinal.value)) {
-      valorAtualSinal = valorMinimoSinal;
-      inputSinal.value = formatarMoeda(valorAtualSinal);
-    }
-    if (pctSinal) pctSinal.value = ((valorAtualSinal / valorImovel) * 100).toFixed(2).replace(".", ",") + "%";
-
-    let valorAtualAto = converterMoedaParaNumero(inputAto.value);
-    
-    // Inicializa o Ato com o mínimo de 0,2% se estiver vazio
-    if (valendoZeroOuVazio(inputAto.value)) {
-      valorAtualAto = valorMinimoAto;
-      inputAto.value = formatarMoeda(valorAtualAto);
-    }
-    if (pctAto) pctAto.value = ((valorAtualAto / valorImovel) * 100).toFixed(2).replace(".", ",") + "%";
-
-    // SALDO DO SINAL (Sinal - Ato)
-    let saldoSinal = valorAtualSinal - valorAtualAto;
-    if (saldoSinal < 0) saldoSinal = 0; // O Ato não pode ser maior que o Sinal na nova regra
-
-    if (spanSaldoSinal) spanSaldoSinal.innerText = formatarMoeda(saldoSinal).replace('R$', '').trim();
-
-    if (spanDeParcSaldo) {
-      let qtdParcelasSaldo = parseInt(inputQtdParcSaldo?.value) || 4;
-      if (qtdParcelasSaldo < 1) qtdParcelasSaldo = 1;
-      if (qtdParcelasSaldo > 4) qtdParcelasSaldo = 4;
-      let valorParcelaSaldo = (saldoSinal > 0) ? (saldoSinal / qtdParcelasSaldo) : 0;
-      spanDeParcSaldo.innerText = `DE: ${formatarMoeda(valorParcelaSaldo)}`;
-    }
-
-    // ENTRADA LIQUIDA (Entrada Bruta - Sinal)
-    let valorEntradaLiqCalculado = entradaBrutaCalculada - valorAtualSinal - valorAtualAto;
-    if (valorEntradaLiqCalculado < 0) valorEntradaLiqCalculado = 0;
-
-    if (spanEntradaLiq) spanEntradaLiq.innerText = formatarMoeda(valorEntradaLiqCalculado).replace('R$', '').trim();
-
-    if (spanDeParcLiq) {
-      let qtdParcelasLiq = parseInt(inputQtdParcLiq?.value) || 30;
-      if (qtdParcelasLiq < 1) qtdParcelasLiq = 1;
-      let valorParcelaLiq = (valorEntradaLiqCalculado > 0) ? (valorEntradaLiqCalculado / qtdParcelasLiq) : 0;
-      spanDeParcLiq.innerText = `DE: ${formatarMoeda(valorParcelaLiq)}`;
-    }
-  }
+    atualizarCardFinanciamento
 }
 
-function validarSinal(sistema) {
-  const inputSinal = document.getElementById(`${sistema}-input-sinal`);
-  if (!inputSinal) return;
-  const valorImovel = converterMoedaParaNumero(document.getElementById('sim-val-imovel').value);
-  const entradaBruta = converterMoedaParaNumero(document.getElementById(`${sistema}-val-entrada-bruta`).innerText);
-  let valorSinal = converterMoedaParaNumero(inputSinal.value);
-  const valorMinimoSinal = valorImovel * 0.015;
-
-  if (valorSinal < valorMinimoSinal) {
-    alert(`O valor mínimo para o Sinal é ${formatarMoeda(valorMinimoSinal)} (1,5%)`);
-    inputSinal.value = formatarMoeda(valorMinimoSinal);
-  } else if (valorSinal > entradaBruta) {
-    alert(`O valor máximo para o Sinal é a Entrada Bruta: ${formatarMoeda(entradaBruta)}`);
-    inputSinal.value = formatarMoeda(entradaBruta);
-  }
-  simularFluxo();
-}
+atualizarCardFinanciamento
 
 function validarAto(sistema) {
   const inputAto = document.getElementById(`${sistema}-input-ato`);
@@ -369,14 +313,17 @@ function validarAto(sistema) {
 
   const valorImovel = converterMoedaParaNumero(document.getElementById('sim-val-imovel').value);
   let valorAto = converterMoedaParaNumero(inputAto.value);
-  let valorSinal = converterMoedaParaNumero(inputSinal.value);
+  let valorSinal = converterMoedaParaNumero(inputSinal?.value || 0);
   const valorMinimoAto = valorImovel * 0.002;
 
   if (valorAto < valorMinimoAto) {
     alert(`O valor mínimo para o Ato é ${formatarMoeda(valorMinimoAto)} (0,2%)`);
-    inputAto.value = formatarMoeda(valorMinimoAto);
-  } else if (valorAto > valorSinal) {
-    alert(`O valor do Ato não pode ser maior que o Sinal total (${formatarMoeda(valorSinal)}).`);
+    valorAto = valorMinimoAto;
+    inputAto.value = formatarMoeda(valorAto);
+  }
+
+  if (valorSinal > 0 && valorAto > valorSinal) {
+    alert(`O Ato não pode ser maior que o Sinal (${formatarMoeda(valorSinal)}). Ajustando o Ato.`);
     inputAto.value = formatarMoeda(valorSinal);
   }
 
