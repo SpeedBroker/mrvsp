@@ -313,7 +313,7 @@ function atualizarCardFinanciamento(sistema, dados) {
     if (valorAtualAto <= 0 && valorImovel > 0) {
       valorAtualAto = valorImovel * 0.002;
       inputAto.value = formatarMoeda(valorAtualAto);
-    }
+    } 
 
     // Percentuais apenas informativos
     if (pctSinal && valorImovel > 0) {
