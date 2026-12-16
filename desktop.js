@@ -24,6 +24,7 @@ const GERENTES_AUTORIZADOS = {
   "angelo10xfx-pix11992617026":"Angelo SP3",
   "eliza10ihx-pix11992617026":"Eliza SP3",
   "alcides10dbw-pix11992617026":"Alcides SP2",
+  "fabio11ihx-pix11992617026":"Fabio SP3",
   
 
   "alexsandrapenha10enf-pix11992617026":"Alexsandrapenha SP2",
