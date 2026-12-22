@@ -30,15 +30,15 @@ const tabelaSubsidio = [
 ];
 
 const tabelaCidades = [
-  { municipio: "São Paulo", populacao: 11500000, teto: 275000 },
-  { municipio: "Guarulhos", populacao: 1368784, teto: 270000 },
-  { municipio: "Campinas", populacao: 1260000, teto: 270000 },
-  { municipio: "Osasco", populacao: 766039, teto: 275000 },
-  { municipio: "Jundiaí", populacao: 467978, teto: 235000 },
-  { municipio: "Itaquaquecetuba", populacao: 389513, teto: 235000 },
-  { municipio: "Suzano", populacao: 324911, teto: 235000 },
-  { municipio: "Cotia", populacao: 294359, teto: 210000 },
-  { municipio: "Vargem Grande Paulista", populacao: 53273, teto: 230000 }
+  { municipio: "São Paulo", populacao: 11500000, teto: 290000 },
+  { municipio: "Guarulhos", populacao: 1368784, teto: 290000 },
+  { municipio: "Osasco", populacao: 766039, teto: 280000 },
+  { municipio: "Campinas", populacao: 1260000, teto: 280000 },
+  { municipio: "Jundiaí", populacao: 467978, teto: 265000 },
+  { municipio: "Itaquaquecetuba", populacao: 389513, teto: 280000 },
+  { municipio: "Suzano", populacao: 324911, teto: 280000 },
+  { municipio: "Cotia", populacao: 294359, teto: 260000 },
+  { municipio: "Vargem Grande Paulista", populacao: 53273, teto: 245000 }
 ];
 
 const tabelaTaxasFaixas = [
@@ -48,7 +48,9 @@ const tabelaTaxasFaixas = [
   { limite: 3500, cotista: 0.0500, naoCotista: 0.0550, faixaNome: "Faixa 2" },
   { limite: 4000, cotista: 0.0550, naoCotista: 0.0600, faixaNome: "Faixa 2" },
   { limite: 5000, cotista: 0.0650, naoCotista: 0.0700, faixaNome: "Faixa 2" },
+  { limite: 7600, cotista: 0.0700, naoCotista: 0.0750, faixaNome: "Faixa 3" },
   { limite: 9600, cotista: 0.0766, naoCotista: 0.0816, faixaNome: "Faixa 3" },
+  { limite: 11600, cotista: 0.0900, naoCotista: 0.0900, faixaNome: "Faixa 4" },
   { limite: 13000, cotista: 0.1000, naoCotista: 0.1000, faixaNome: "Faixa 4" }
 ];
 
